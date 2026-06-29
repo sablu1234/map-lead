@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eShohoz Lead Pro</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            width: 320px;
+            height: 100vh;
+            max-height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            background: linear-gradient(160deg, #0d0b1e 0%, #17103d 45%, #0e1d3a 100%);
+            color: #e8e6ff;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(124,58,237,0.4) transparent;
+        }
+
+        /* ── HEADER ─────────────────────────── */
+        .header {
+            background: linear-gradient(135deg,
+                rgba(79,70,229,0.92) 0%,
+                rgba(124,58,237,0.88) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding: 11px 13px 0;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .header-brand { display: flex; flex-direction: column; }
+
+        .header-title {
+            font-size: 16px; font-weight: 800; color: #fff;
+            letter-spacing: -0.5px; line-height: 1.1;
+        }
+        .header-title span { color: rgba(255,255,255,0.55); font-weight: 400; }
+        .header-sub { font-size: 9px; color: rgba(255,255,255,0.42); margin-top: 2px; letter-spacing: 0.2px; }
+        .version-tag {
+            display: inline-block; margin-left: 5px;
+            padding: 1px 5px; border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.72);
+            font-size: 8px; font-weight: 700; letter-spacing: 0.3px;
+            vertical-align: middle;
+        }
+
+        .close-btn {
+            width: 26px; height: 26px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 50%; color: rgba(255,255,255,0.75);
+            font-size: 13px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+        .close-btn:hover { background: rgba(255,255,255,0.22); color: #fff; transform: scale(1.1); }
+
+        /* ── HEADER ACTIONS (FB / WhatsApp / close) ── */
+        .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .fb-update-link {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px 9px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 20px;
+            color: #fff; text-decoration: none;
+            font-size: 9.5px; font-weight: 700;
+            white-space: nowrap; flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .fb-update-link:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+        .fb-ico {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #1877F2; color: #fff;
+            font-weight: 900; font-size: 10px; line-height: 1;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .wa-link {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; border-radius: 50%;
+            background: #25D366; border: 1px solid rgba(255,255,255,0.25);
+            flex-shrink: 0; text-decoration: none;
+            transition: all 0.2s;
+        }
+        .wa-link:hover { background: #1ebe5d; transform: scale(1.1); }
+        .wa-link svg { width: 14px; height: 14px; display: block; }
+
+        /* ── MAIN TAB BAR ────────────────────── */
+        .main-tab-bar {
+            display: flex;
+            background: rgba(0,0,0,0.25);
+            border-radius: 8px 8px 0 0;
+            padding: 3px; gap: 2px;
+        }
+
+        .main-tab {
+            flex: 1; padding: 6px 4px;
+            border: none; background: transparent;
+            color: rgba(255,255,255,0.5);
+            font-size: 11px; font-weight: 600;
+            cursor: pointer; border-radius: 6px;
+            font-family: inherit;
+            transition: all 0.22s;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .main-tab.active {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+        }
+        .main-tab:not(.active):hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); }
+
+        /* ── MAIN SECTIONS ───────────────────── */
+        .main-section { display: none; }
+        .main-section.active { display: block; }
+
+        /* ── SUB TAB BAR ─────────────────────── */
+        .sub-tab-bar {
+            display: flex;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0 10px;
+        }
+
+        .sub-tab {
+            flex: 1; padding: 8px 4px;
+            border: none; background: transparent;
+            color: rgba(255,255,255,0.35);
+            font-size: 11px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .sub-tab.active {
+            color: #c4b5fd;
+            border-bottom: 2px solid #7C3AED;
+            text-shadow: 0 0 10px rgba(167,139,250,0.5);
+        }
+        .sub-tab:not(.active):hover { color: rgba(255,255,255,0.6); }
+
+        /* ── SUB / TAB CONTENT ───────────────── */
+        .sub-content { display: none; }
+        .sub-content.active { display: block; }
+
+        .tab-content { padding: 10px; animation: fadeUp 0.2s ease; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── GLASS CARD ──────────────────────── */
+        .card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            margin-bottom: 8px;
+        }
+
+        .settings-card { padding: 9px 11px; }
+
+        .card-label {
+            font-size: 9px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.7px;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 7px;
+        }
+
+        .delay-row { display: flex; gap: 8px; }
+        .delay-field { flex: 1; }
+        .delay-field label { font-size: 9px; color: rgba(255,255,255,0.35); display: block; margin-bottom: 3px; }
+
+        .delay-field input {
+            width: 100%; padding: 6px 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 11px; font-family: inherit;
+            color: #e8e6ff; outline: none;
+            transition: border-color 0.18s;
+        }
+        .delay-field input:focus { border-color: rgba(124,58,237,0.8); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+
+        /* ── DEEP SCAN TOGGLE ────────────────── */
+        .deep-toggle {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 10px; color: rgba(255,255,255,0.62);
+            margin-bottom: 7px; cursor: pointer; user-select: none;
+            line-height: 1.3;
+        }
+        .deep-toggle input {
+            width: 12px; height: 12px; margin: 0; accent-color: #7C3AED;
+            cursor: pointer; flex-shrink: 0;
+        }
+        .deep-toggle b { color: #c4b5fd; font-weight: 700; }
+
+        /* ── STATS ───────────────────────────── */
+        .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+
+        .stat-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 10px 8px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .stat-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4F46E5, #7C3AED, #a855f7);
+            box-shadow: 0 0 10px rgba(124,58,237,0.7);
+        }
+        .stat-value {
+            font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c4b5fd, #7C3AED);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.28); margin-top: 4px; }
+
+        /* ── BUTTONS ─────────────────────────── */
+        .btn {
+            width: 100%; padding: 9px 10px;
+            border: none; border-radius: 8px;
+            font-weight: 600; font-size: 11px;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.22s ease;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+            margin-bottom: 6px;
+        }
+        .btn:last-child { margin-bottom: 0; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #4F46E5, #3730a3);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 3px 14px rgba(79,70,229,0.45);
+        }
+        .btn-blue:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 22px rgba(79,70,229,0.6); }
+
+        .btn-teal {
+            background: linear-gradient(135deg, #7C3AED, #5B21B6);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 3px 14px rgba(124,58,237,0.4);
+        }
+        .btn-teal:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 22px rgba(124,58,237,0.55); }
+
+        .btn-green {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 3px 14px rgba(5,150,105,0.4);
+        }
+        .btn-green:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 22px rgba(5,150,105,0.55); }
+
+        .btn-red {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 3px 14px rgba(220,38,38,0.35);
+        }
+        .btn-red:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 22px rgba(220,38,38,0.5); }
+
+        .btn-google {
+            background: linear-gradient(135deg, #ea4335, #c5221f);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 3px 14px rgba(234,67,53,0.35);
+        }
+
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 0; }
+        .btn-row .btn { margin-bottom: 0; }
+
+        .btn-outline-blue {
+            background: rgba(79,70,229,0.12);
+            color: #c4b5fd;
+            border: 1.5px solid rgba(124,58,237,0.45);
+            box-shadow: none;
+        }
+        .btn-outline-blue:hover { background: rgba(79,70,229,0.22); border-color: rgba(124,58,237,0.7); }
+
+        .btn-outline-red {
+            background: rgba(220,38,38,0.1);
+            color: #fca5a5;
+            border: 1.5px solid rgba(220,38,38,0.4);
+            box-shadow: none;
+        }
+        .btn-outline-red:hover { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.65); }
+
+        /* ── STATUS BAR ──────────────────────── */
+        .status-bar {
+            min-height: 18px; display: flex;
+            align-items: center; justify-content: center; gap: 6px;
+            font-size: 10px; font-weight: 600; color: #a78bfa;
+            margin: 5px 0 7px;
+        }
+        .pulse-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #7C3AED; flex-shrink: 0;
+            box-shadow: 0 0 6px rgba(124,58,237,0.9);
+            animation: pulseDot 1.4s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%     { opacity:0.3; transform:scale(0.65); }
+        }
+
+        /* ── SECTION TITLE ───────────────────── */
+        .section-title {
+            font-size: 9px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.6px; color: rgba(255,255,255,0.22);
+            margin-bottom: 6px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .section-title::after { content:''; flex:1; height:1px; background: rgba(255,255,255,0.07); }
+
+        /* ── LIST BOX ────────────────────────── */
+        .list-box {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            max-height: calc(100vh - 360px);
+            overflow-y: auto;
+            margin-bottom: 8px;
+        }
+
+        .lead-item {
+            padding: 7px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; gap: 8px;
+            transition: background 0.18s;
+            cursor: default;
+        }
+        .lead-select {
+            width: 13px; height: 13px; margin: 0; flex-shrink: 0;
+            accent-color: #7C3AED; cursor: pointer;
+        }
+        .lead-item:last-child { border-bottom: none; }
+        .lead-item:hover { background: rgba(124,58,237,0.12); }
+
+        .avatar {
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 12px; color: #fff; flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        .lead-info { flex: 1; min-width: 0; }
+        .lead-name  { font-weight: 600; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e8e6ff; }
+        .lead-sub   { font-size: 9px; color: rgba(255,255,255,0.38); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+        .lead-contact { font-size: 9px; color: #a78bfa; margin-top: 2px; }
+
+        /* ── BADGES ──────────────────────────── */
+        .badge { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+        .badge-done    { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+        .badge-pending { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.1); }
+        .badge-sent    { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+        .badge-already { background: rgba(96,165,250,0.15); color: #60a5fa; border: 1px solid rgba(96,165,250,0.25); }
+        .badge-failed  { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+
+        /* ── CONNECT STATS ───────────────────── */
+        .connect-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+
+        .cs-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 9px 6px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .cs-card::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:2px; border-radius:0 0 10px 10px;
+        }
+        .cs-sent::after    { background:#34d399; box-shadow:0 0 8px rgba(52,211,153,0.6); }
+        .cs-already::after { background:#60a5fa; box-shadow:0 0 8px rgba(96,165,250,0.6); }
+        .cs-failed::after  { background:#f87171; box-shadow:0 0 8px rgba(248,113,113,0.6); }
+
+        .cs-value { font-size: 20px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+        .cs-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+        .cs-sent    .cs-value, .cs-sent    .cs-label { color: #34d399; }
+        .cs-already .cs-value, .cs-already .cs-label { color: #60a5fa; }
+        .cs-failed  .cs-value, .cs-failed  .cs-label { color: #f87171; }
+
+        /* ── EMPTY STATE ─────────────────────── */
+        .empty-state { padding: 18px 12px; text-align: center; }
+        .empty-icon  { font-size: 24px; margin-bottom: 6px; }
+        .empty-text  { font-size: 10px; color: rgba(255,255,255,0.28); line-height: 1.6; }
+
+        .lead-filter {
+            width: 100%; padding: 7px 9px; margin-bottom: 7px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 7px; font-size: 11px; font-family: inherit;
+            color: #e8e6ff; outline: none;
+        }
+        .lead-filter::placeholder { color: rgba(255,255,255,0.3); }
+        .export-controls {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+        }
+        .export-controls .btn-outline-red { grid-column: 1 / -1; }
+
+        .progress-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+            margin-bottom: 8px;
+        }
+        .progress-cell {
+            background: rgba(255,255,255,0.055);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 7px;
+            padding: 6px 7px;
+            min-width: 0;
+        }
+        .progress-label {
+            font-size: 8px; font-weight: 700; text-transform: uppercase;
+            color: rgba(255,255,255,0.32); letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .progress-value {
+            font-size: 11px; font-weight: 700; color: #e8e6ff;
+            margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .preview-table { min-width: 640px; }
+        .preview-head, .preview-row {
+            display: grid;
+            grid-template-columns: 24px 140px 92px 96px 132px 120px 160px 62px;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 9px;
+        }
+        .preview-head {
+            position: sticky; top: 0; z-index: 2;
+            background: rgba(18,15,42,0.96);
+            color: rgba(255,255,255,0.44);
+            font-size: 8px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .preview-row {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 10px;
+        }
+        .preview-row:hover { background: rgba(124,58,237,0.12); }
+        .preview-cell {
+            min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .export-scope {
+            width: 100%; padding: 7px 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 7px; color: #e8e6ff; font-size: 10px;
+            font-family: inherit; outline: none;
+        }
+        .export-scope option { color: #111827; }
+
+        /* ── GOOGLE SECTION ──────────────────── */
+        .google-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(251,191,36,0.12); color: #fbbf24;
+            font-size: 9px; font-weight: 700;
+            padding: 3px 9px; border-radius: 20px;
+            border: 1px solid rgba(251,191,36,0.25);
+            margin-bottom: 8px;
+        }
+
+        .google-search-box { display: flex; gap: 6px; margin-bottom: 7px; }
+        .google-search-box input {
+            flex: 1; padding: 7px 10px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 7px; font-size: 11px;
+            font-family: inherit; color: #e8e6ff; outline: none;
+            transition: border-color 0.18s;
+        }
+        .google-search-box input::placeholder { color: rgba(255,255,255,0.3); }
+        .google-search-box input:focus { border-color: rgba(234,67,53,0.7); }
+
+        .coming-soon {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px; padding: 20px 12px; text-align: center;
+        }
+        .coming-soon .cs-icon { font-size: 30px; margin-bottom: 8px; }
+        .coming-soon h3 { font-size: 13px; font-weight: 700; color: #e8e6ff; margin-bottom: 4px; }
+        .coming-soon p  { font-size: 10px; color: rgba(255,255,255,0.38); line-height: 1.6; }
+
+        .feature-list { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; text-align: left; }
+        .feature-item {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 10px; color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 6px 9px; border-radius: 7px;
+            transition: background 0.15s;
+        }
+        .feature-item:hover { background: rgba(255,255,255,0.1); }
+
+        /* ── STICKY FOOTER ──────────────────── */
+        .sticky-footer {
+            position: sticky; bottom: 0;
+            background: rgba(13,11,30,0.88);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.35);
+            padding: 8px 10px 10px;
+            margin: 0 -10px -10px;
+        }
+
+        /* ── CUSTOM DROPDOWN ─────────────────── */
+        .custom-select { position: relative; width: 100%; }
+
+        .cs-trigger {
+            width: 100%; padding: 6px 24px 6px 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 6px; font-size: 11px;
+            font-family: inherit; color: #e8e6ff;
+            cursor: pointer; text-align: left;
+            transition: border-color 0.18s;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            position: relative;
+        }
+        .cs-trigger::after {
+            content: '';
+            position: absolute; right: 8px; top: 50%;
+            transform: translateY(-50%);
+            width: 0; height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 5px solid rgba(255,255,255,0.35);
+            pointer-events: none;
+        }
+        .cs-trigger.open { border-color: rgba(124,58,237,0.8); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+        .cs-trigger.open::after { border-top: none; border-bottom: 5px solid rgba(124,58,237,0.8); }
+
+        .cs-panel {
+            position: fixed;
+            background: rgba(18,12,40,0.98);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(124,58,237,0.5);
+            border-radius: 9px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(124,58,237,0.15);
+            z-index: 2147483647; display: none; overflow: hidden;
+            min-width: 180px;
+        }
+        .cs-panel.open { display: block; }
+
+        .cs-search {
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .cs-search input {
+            width: 100%; padding: 5px 8px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 5px; font-size: 11px;
+            font-family: inherit; color: #e8e6ff; outline: none;
+        }
+        .cs-search input::placeholder { color: rgba(255,255,255,0.3); }
+        .cs-search input:focus { border-color: rgba(124,58,237,0.6); }
+
+        .cs-list {
+            max-height: 172px; overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(124,58,237,0.4) transparent;
+        }
+        .cs-list::-webkit-scrollbar { width: 3px; }
+        .cs-list::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.45); border-radius: 4px; }
+
+        .cs-option {
+            padding: 7px 10px; font-size: 11px;
+            color: rgba(255,255,255,0.75); cursor: pointer;
+            transition: background 0.12s;
+        }
+        .cs-option:hover  { background: rgba(124,58,237,0.25); color: #fff; }
+        .cs-option.active { background: rgba(124,58,237,0.35); color: #c4b5fd; font-weight: 600; }
+        .cs-option.hidden { display: none; }
+
+        /* ── GMAPS STATS ─────────────────────── */
+        .gmaps-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+
+        .gstat-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 9px 6px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .gstat-card::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:2px; border-radius:0 0 10px 10px;
+        }
+        .gstat-found::after   { background: linear-gradient(90deg,#4F46E5,#7C3AED); box-shadow:0 0 8px rgba(124,58,237,0.6); }
+        .gstat-phone::after   { background:#34d399; box-shadow:0 0 8px rgba(52,211,153,0.6); }
+        .gstat-website::after { background:#60a5fa; box-shadow:0 0 8px rgba(96,165,250,0.6); }
+
+        .gstat-value { font-size: 20px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+        .gstat-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+        .gstat-found   .gstat-value, .gstat-found   .gstat-label { color: #c4b5fd; }
+        .gstat-phone   .gstat-value, .gstat-phone   .gstat-label { color: #34d399; }
+        .gstat-website .gstat-value, .gstat-website .gstat-label { color: #60a5fa; }
+
+        /* ── SCROLLBAR ───────────────────────── */
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.45); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,0.75); }
+    </style>
+</head>
+<body>
+
+    <!-- ══ HEADER ══ -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="header-title">eShohoz <span>Lead Pro</span></div>
+                <div class="header-sub">Smart extraction &amp; automation</div>
+            </div>
+            <div class="header-actions">
+                <a href="https://www.facebook.com/groups/eshohozleadpro/" target="_blank" rel="noopener"
+                   class="fb-update-link" title="Join our Facebook group for the latest version">
+                    <span class="fb-ico">f</span> Join Group
+                </a>
+                <a href="https://wa.me/8801706017261" target="_blank" rel="noopener"
+                   class="wa-link" title="WhatsApp: 01706017261">
+                    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                </a>
+                <button class="close-btn" id="closeSidebar" title="Close sidebar">✕</button>
+            </div>
+        </div>
+
+        <!-- Main Tab Bar -->
+        <div class="main-tab-bar">
+            <button class="main-tab active" id="mainTabLinkedIn">LinkedIn Leads</button>
+            <button class="main-tab"        id="mainTabGoogle">Google Lead</button>
+        </div>
+    </div>
+
+    <!-- ══ ACCOUNT PANEL (eShohoz backend login + quota) ══ -->
+    <div id="accountPanel" style="display:none; padding:10px 14px; background:rgba(0,0,0,0.28); border-bottom:1px solid rgba(255,255,255,0.07); color:#e5e7eb; font-size:12px;">
+        <!-- Logged OUT -->
+        <div id="accLoggedOut">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+                <span id="accModeTitle" style="font-weight:700; color:#c4b5fd;">🔐 Account Login</span>
+                <span style="margin-left:auto; font-size:11px;">
+                    <a id="accToLogin"  href="#" style="color:#c4b5fd; text-decoration:underline; cursor:pointer;">Login</a>
+                    <span style="opacity:.45;">|</span>
+                    <a id="accToSignup" href="#" style="color:#9ca3af; text-decoration:none; cursor:pointer;">Sign up</a>
+                </span>
+            </div>
+            <input id="accSignupName" type="text" placeholder="Full name" style="display:none; width:100%; box-sizing:border-box; margin-bottom:6px; padding:7px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; font-size:12px;">
+            <input id="accApi"   type="text"     placeholder="Server URL (http://127.0.0.1:8901)" style="width:100%; box-sizing:border-box; margin-bottom:6px; padding:7px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; font-size:12px;">
+            <input id="accEmail" type="email"    placeholder="Email" style="width:100%; box-sizing:border-box; margin-bottom:6px; padding:7px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; font-size:12px;">
+            <input id="accPass"  type="password" placeholder="Password" style="width:100%; box-sizing:border-box; margin-bottom:6px; padding:7px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff; font-size:12px;">
+            <button id="accLoginBtn"  style="width:100%; padding:8px; border:none; border-radius:7px; cursor:pointer; color:#fff; font-weight:700; font-size:12px; background:linear-gradient(90deg,#4F46E5,#7C3AED);">Login</button>
+            <button id="accSignupBtn" style="display:none; width:100%; padding:8px; border:none; border-radius:7px; cursor:pointer; color:#fff; font-weight:700; font-size:12px; background:linear-gradient(90deg,#059669,#10b981);">Create Account</button>
+            <div id="accMsg" style="margin-top:6px; min-height:14px;"></div>
+        </div>
+        <!-- Verify code (after signup / unverified login) -->
+        <div id="accVerify" style="display:none;">
+            <div style="font-weight:700; color:#a7f3d0; margin-bottom:6px;">📧 Code Verify</div>
+            <div id="accVerifyHint" style="font-size:11px; color:#9ca3af; margin-bottom:6px;">Enter the 6-digit code sent to your Gmail.</div>
+            <input id="accCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:100%; box-sizing:border-box; margin-bottom:6px; padding:7px 9px; letter-spacing:3px; text-align:center; font-size:15px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.06); color:#fff;">
+            <button id="accVerifyBtn" style="width:100%; padding:8px; border:none; border-radius:7px; cursor:pointer; color:#fff; font-weight:700; font-size:12px; background:linear-gradient(90deg,#059669,#10b981);">Verify & Activate</button>
+            <div style="margin-top:7px; font-size:11px;">
+                <a id="accResend" href="#" style="color:#c4b5fd; cursor:pointer;">Resend code</a>
+                <span style="opacity:.45;">·</span>
+                <a id="accVerifyBack" href="#" style="color:#9ca3af; cursor:pointer;">← Back</a>
+            </div>
+            <div id="accVerifyMsg" style="margin-top:6px; min-height:14px;"></div>
+        </div>
+        <!-- Logged IN -->
+        <div id="accLoggedIn" style="display:none;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span>👤 <b id="accName"></b></span>
+                <span id="accPlan" style="font-size:10px; text-transform:uppercase; padding:2px 7px; border-radius:10px; background:rgba(124,58,237,0.3); color:#c4b5fd;"></span>
+                <span class="version-tag" style="margin-left:auto;">v1.0.2</span>
+                <button id="accLogoutBtn" style="margin-left:auto; padding:4px 10px; border:1px solid rgba(255,255,255,0.15); border-radius:6px; cursor:pointer; background:rgba(255,255,255,0.06); color:#e5e7eb; font-size:11px;">Logout</button>
+            </div>
+            <div style="margin-top:7px;">
+                Used: <b id="accUsed">0</b> / <span id="accLimit">0</span> &nbsp;·&nbsp; Left: <b id="accRemain" style="color:#34d399;">0</b>
+                <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin-top:5px; overflow:hidden;">
+                    <div id="accBar" style="height:100%; width:0%; background:#7C3AED; transition:width .3s;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ MAIN SECTION: LINKEDIN ══ -->
+    <div class="main-section active" id="sectionLinkedIn">
+
+        <!-- Sub Tab Bar -->
+        <div class="sub-tab-bar">
+            <button class="sub-tab active" id="subTabLeads">Leads</button>
+            <button class="sub-tab"        id="subTabConnect">Connect</button>
+        </div>
+
+        <!-- ── SUB CONTENT: LEADS ── -->
+        <div class="sub-content active" id="subLeads">
+            <div class="tab-content">
+
+                <div class="card settings-card">
+                    <div class="card-label">Scan Settings</div>
+                    <div class="delay-row">
+                        <div class="delay-field">
+                            <label>Min Delay (s)</label>
+                            <input type="number" id="minDelay" value="5" min="2">
+                        </div>
+                        <div class="delay-field">
+                            <label>Max Delay (s)</label>
+                            <input type="number" id="maxDelay" value="10" min="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-value" id="leadsCount">0</div>
+                        <div class="stat-label">Leads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pagesCount">0</div>
+                        <div class="stat-label">Pages Scanned</div>
+                    </div>
+                </div>
+
+                <div class="btn-row" style="margin-bottom:6px;">
+                    <button id="startBtn"    class="btn btn-blue" style="margin-bottom:0;">Scan Page</button>
+                    <button id="deepScanBtn" class="btn btn-teal" style="margin-bottom:0;">Lead Collect</button>
+                </div>
+                <button id="stopScanBtn" class="btn btn-red" style="display:none;">Stop Scanning</button>
+
+                <div class="status-bar" id="statusLeads"></div>
+
+                <div class="section-title">Recent Leads</div>
+                <input type="search" class="lead-filter" id="leadsFilter" placeholder="Filter leads...">
+                <div class="list-box" id="leadsList"></div>
+
+                <div class="sticky-footer">
+                    <div class="export-controls">
+                        <select id="exportScope" class="export-scope" aria-label="CSV export scope">
+                            <option value="all">All Leads</option>
+                            <option value="selected">Selected Leads</option>
+                            <option value="filtered">Filtered Leads</option>
+                        </select>
+                        <button id="exportBtn" class="btn btn-outline-blue" style="margin-bottom:0;">Download CSV</button>
+                        <button id="clearBtn"  class="btn btn-outline-red"  style="margin-bottom:0;">Clear Data</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── SUB CONTENT: CONNECT ── -->
+        <div class="sub-content" id="subConnect">
+            <div class="tab-content">
+
+                <div class="card settings-card">
+                    <div class="card-label">Connect Settings</div>
+                    <div class="delay-row">
+                        <div class="delay-field">
+                            <label>Min Delay (s)</label>
+                            <input type="number" id="minDelayConnect" value="5" min="2">
+                        </div>
+                        <div class="delay-field">
+                            <label>Max Delay (s)</label>
+                            <input type="number" id="maxDelayConnect" value="10" min="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="connect-stats">
+                    <div class="cs-card cs-sent">
+                        <div class="cs-value" id="sentCount">0</div>
+                        <div class="cs-label">Sent</div>
+                    </div>
+                    <div class="cs-card cs-already">
+                        <div class="cs-value" id="alreadyCount">0</div>
+                        <div class="cs-label">Already</div>
+                    </div>
+                    <div class="cs-card cs-failed">
+                        <div class="cs-value" id="failedCount">0</div>
+                        <div class="cs-label">Failed</div>
+                    </div>
+                </div>
+
+                <div class="btn-row" style="margin-bottom:6px;">
+                    <button id="scanConnectBtn" class="btn btn-blue"  style="margin-bottom:0;">Scan Page</button>
+                    <button id="connectBtn"     class="btn btn-green" style="margin-bottom:0;">Auto Connect</button>
+                </div>
+                <button id="stopConnectBtn" class="btn btn-red" style="display:none;">Stop Connecting</button>
+
+                <div class="status-bar" id="statusConnect"></div>
+
+                <div class="section-title">Connection Status</div>
+                <input type="search" class="lead-filter" id="connectFilter" placeholder="Filter connections...">
+                <div class="list-box" id="connectList"></div>
+
+                <div class="sticky-footer">
+                    <div class="export-controls">
+                        <select id="exportConnectScope" class="export-scope" aria-label="CSV export scope">
+                            <option value="all">All Leads</option>
+                            <option value="selected">Selected Leads</option>
+                            <option value="filtered">Filtered Leads</option>
+                        </select>
+                        <button id="exportConnectBtn" class="btn btn-outline-blue" style="margin-bottom:0;">Download CSV</button>
+                        <button id="clearConnectBtn"  class="btn btn-outline-red"  style="margin-bottom:0;">Clear Data</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══ MAIN SECTION: GOOGLE LEAD ══ -->
+    <div class="main-section" id="sectionGoogle">
+
+        <!-- Google Sub Tabs -->
+        <div class="sub-tab-bar">
+            <button class="sub-tab active" id="subTabGmaps">Maps</button>
+            <button class="sub-tab"        id="subTabGSearch">Search</button>
+        </div>
+
+        <!-- ── GOOGLE MAPS SUB-CONTENT ── -->
+        <div class="sub-content active" id="subGmaps">
+            <div class="tab-content">
+
+                <div class="card settings-card">
+                    <div class="card-label">Search Settings</div>
+                    <div class="delay-field" style="margin-bottom:6px;">
+                        <label>Business Category / Keyword</label>
+                        <input type="text" id="gmapsKeyword" placeholder="Restaurant, lawyer, web developer...">
+                    </div>
+                    <div class="delay-row" style="margin-bottom:6px;">
+                        <div class="delay-field">
+                            <label>City</label>
+                            <input type="text" id="gmapsCity" placeholder="New York">
+                        </div>
+                        <div class="delay-field">
+                            <label>Country</label>
+                            <div class="custom-select" id="countryDropdown">
+                                <button type="button" class="cs-trigger" id="countryTrigger">Bangladesh</button>
+                            </div>
+                            <input type="hidden" id="gmapsCountry" value="Bangladesh">
+                        </div>
+                    </div>
+                    <div class="delay-row">
+                        <div class="delay-field">
+                            <label>State (Optional)</label>
+                            <input type="text" id="gmapsState" placeholder="NY, California...">
+                        </div>
+                        <div class="delay-field">
+                            <label>Maximum Leads</label>
+                            <input type="number" id="gmapsMaxLeads" value="100" min="1" max="5000" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Country panel rendered at body level so it always floats above everything -->
+                <div class="cs-panel" id="countryPanel">
+                    <div class="cs-search">
+                        <input type="text" id="countrySearch" placeholder="Search country...">
+                    </div>
+                    <div class="cs-list" id="countryList"></div>
+                </div>
+
+                <!-- 4-stat grid: Found | Phone | Email | Website -->
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px;">
+                    <div class="gstat-card gstat-found">
+                        <div class="gstat-value" id="gmapsFound">0</div>
+                        <div class="gstat-label">Found</div>
+                    </div>
+                    <div class="gstat-card gstat-phone">
+                        <div class="gstat-value" id="gmapsWithPhone">0</div>
+                        <div class="gstat-label">Phone</div>
+                    </div>
+                    <div class="gstat-card" style="background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:9px 4px;text-align:center;position:relative;overflow:hidden;">
+                        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,0.6);"></div>
+                        <div class="gstat-value" id="gmapsWithEmail" style="font-size:18px;font-weight:800;line-height:1;color:#f59e0b;">0</div>
+                        <div class="gstat-label" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:3px;color:#f59e0b;">Email</div>
+                    </div>
+                    <div class="gstat-card gstat-website">
+                        <div class="gstat-value" id="gmapsWithWeb">0</div>
+                        <div class="gstat-label">Web</div>
+                    </div>
+                </div>
+
+                <label class="deep-toggle" for="gmapsDeep">
+                    <input type="checkbox" id="gmapsDeep" checked disabled>
+                    <span><b>Automatic listing scan</b> - opens every business listing</span>
+                </label>
+                <label class="deep-toggle" for="gmapsRequireEmail">
+                    <input type="checkbox" id="gmapsRequireEmail">
+                    <span><b>Only leads with email</b> - hide businesses unless an email is found</span>
+                </label>
+
+                <div class="btn-row" style="margin-bottom:6px;">
+                    <button id="gmapsOpenSearch" class="btn btn-google" style="margin-bottom:0;">Open Maps Search</button>
+                    <button id="gmapsCollectBtn" class="btn btn-teal"   style="margin-bottom:0;">Lead Collect</button>
+                </div>
+                <button id="gmapsResetBtn" class="btn btn-outline-red" style="margin-bottom:6px;">Reset Search</button>
+                <button id="gmapsStopBtn" class="btn btn-red" style="display:none;">Stop Collecting</button>
+
+                <div class="status-bar" id="statusGmaps"></div>
+                <div class="progress-grid">
+                    <div class="progress-cell">
+                        <div class="progress-label">Collected</div>
+                        <div class="progress-value" id="gmapsProgressCollected">0 / 0</div>
+                    </div>
+                    <div class="progress-cell">
+                        <div class="progress-label">Remaining</div>
+                        <div class="progress-value" id="gmapsProgressRemaining">0</div>
+                    </div>
+                    <div class="progress-cell">
+                        <div class="progress-label">Current Business</div>
+                        <div class="progress-value" id="gmapsProgressCurrent">-</div>
+                    </div>
+                    <div class="progress-cell">
+                        <div class="progress-label">Duplicates Removed</div>
+                        <div class="progress-value" id="gmapsProgressDuplicates">0</div>
+                    </div>
+                    <div class="progress-cell">
+                        <div class="progress-label">Elapsed Time</div>
+                        <div class="progress-value" id="gmapsProgressElapsed">00:00</div>
+                    </div>
+                    <div class="progress-cell">
+                        <div class="progress-label">Estimated Left</div>
+                        <div class="progress-value" id="gmapsProgressEta">--:--</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Lead Preview</div>
+                <input type="search" class="lead-filter" id="gmapsFilter" placeholder="Filter businesses...">
+                <div class="list-box" id="gmapsList" style="max-height:calc(100vh - 430px);"></div>
+
+                <div class="sticky-footer">
+                    <div class="export-controls">
+                        <button id="gmapsExportAllBtn" class="btn btn-outline-blue" style="margin-bottom:0;">Download All Leads</button>
+                        <button id="gmapsExportSelectedBtn" class="btn btn-outline-blue" style="margin-bottom:0;">Download Selected Leads</button>
+                        <button id="gmapsExportFilteredBtn" class="btn btn-outline-blue" style="margin-bottom:0;">Download Filtered Leads</button>
+                        <button id="gmapsClearBtn"  class="btn btn-outline-red"  style="margin-bottom:0;">Clear Data</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── GOOGLE SEARCH SUB-CONTENT ── -->
+        <div class="sub-content" id="subGSearch">
+            <div class="tab-content">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="font-size:28px;font-weight:900;color:#ea4335;-webkit-text-fill-color:#ea4335;">G</div>
+                    <h3>Google Search Extractor</h3>
+                    <p>Extract emails &amp; contacts<br>from Google Search results</p>
+                    <div class="feature-list">
+                        <div class="feature-item">Business emails from SERPs</div>
+                        <div class="feature-item">Contact page scraping</div>
+                        <div class="feature-item">Schema data extraction</div>
+                        <div class="feature-item">Export to CSV</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
